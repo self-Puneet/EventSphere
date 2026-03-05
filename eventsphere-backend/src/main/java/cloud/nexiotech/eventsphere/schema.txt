@@ -1,0 +1,85 @@
+organizations [icon: building, color: purple] {
+  id string pk
+  name string
+  slug string unique
+  domain string unique
+  description string
+  logo_url string
+  status string
+  timezone string
+  settings json
+  maxMembers integer
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+users [icon: user, color: blue] {
+  id string pk
+  email string unique
+  passwordHash string
+  displayName string
+  phoneNumber string
+  avatarUrl string
+  isActive boolean
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+organization_members [icon: users, color: teal] {
+  id string pk
+  organizationId string
+  userId string
+  status string
+  role string
+  joinedAt timestamp
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+user_roles [icon: shield, color: orange] {
+  id string pk
+  userId string
+  organizationId string
+  roleName string
+  assignedBy string
+  assignedAt timestamp
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+user_permissions [icon: key, color: red] {
+  id string pk
+  userId string
+  organizationId string
+  permission string
+  source string
+  assignedBy string
+  assignedAt timestamp
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+assets [icon: file, color: green] {
+  id string pk
+  fileName string
+  filePath string
+  status string
+  uploadedBy string
+  organizationId string
+  entityType string
+  entityId string
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+organizations.id < organization_members.organizationId
+users.id < organization_members.userId
+
+organizations.id < user_roles.organizationId
+users.id < user_roles.userId
+
+organizations.id < user_permissions.organizationId
+users.id < user_permissions.userId
+
+organizations.id < assets.organizationId
+users.id < assets.uploadedBy
